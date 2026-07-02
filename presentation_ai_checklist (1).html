@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чек-лист: Создание презентаций с помощью нейросетей</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 60px;
+            position: relative;
+            scroll-snap-align: start;
+        }
+
+        /* Slide 1 - Title */
+        .slide-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+        }
+
+        .slide-1 h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        .slide-1 .subtitle {
+            font-size: 1.5em;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .brain-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slide 2 - Why AI */
+        .slide-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .slide-title {
+            font-size: 2.8em;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .benefit-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .benefit-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .benefit-card p {
+            font-size: 0.95em;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        /* Slide 3 - Step by Step */
+        .slide-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .step-row {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s;
+        }
+
+        .step-row:hover {
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            color: #4facfe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .step-content p {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        /* Slide 4 - Free AI Tools */
+        .slide-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .tool-card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+
+        .tool-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .tool-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .tool-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .tool-card .tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+        }
+
+        .tool-card p {
+            font-size: 0.9em;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .tool-card .pros {
+            margin-top: 15px;
+            font-size: 0.85em;
+            text-align: left;
+            background: rgba(0,0,0,0.1);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .tool-card .pros li {
+            margin-left: 15px;
+            margin-bottom: 3px;
+        }
+
+        /* Slide 5 - Prompt Engineering */
+        .slide-5 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .prompt-box {
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 30px;
+            border: 2px dashed rgba(255,255,255,0.4);
+        }
+
+        .prompt-box h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .prompt-example {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+            border-left: 4px solid #fff;
+        }
+
+        .prompt-tips {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .tip-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .tip-card .tip-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .tip-card h4 {
+            margin-bottom: 8px;
+        }
+
+        /* Slide 6 - Real Example */
+        .slide-6 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        .slide-6 .slide-title {
+            color: #333;
+        }
+
+        .chat-container {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .chat-bubble {
+            padding: 20px 25px;
+            border-radius: 20px;
+            max-width: 80%;
+            position: relative;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .chat-bubble.user {
+            background: #667eea;
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-bubble.ai {
+            background: #fff;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .chat-label {
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 5px;
+            opacity: 0.7;
+        }
+
+        /* Slide 7 - Checklist */
+        .slide-7 {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #333;
+        }
+
+        .slide-7 .slide-title {
+            color: #333;
+        }
+
+        .checklist {
+            max-width: 700px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #fff;
+            padding: 18px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .check-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .check-box {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            color: #667eea;
+            flex-shrink: 0;
+        }
+
+        .check-item span {
+            font-size: 1.1em;
+        }
+
+        /* Slide 8 - Final */
+        .slide-8 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+        }
+
+        .slide-8 h1 {
+            font-size: 3em;
+            margin-bottom: 30px;
+        }
+
+        .final-message {
+            font-size: 1.3em;
+            max-width: 700px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #fff;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .nav-dot.active {
+            background: #fff;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .nav-dot:hover {
+            background: rgba(255,255,255,0.8);
+        }
+
+        /* Scrollbar */
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        body::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        body::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .benefits-grid, .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            .prompt-tips {
+                grid-template-columns: 1fr;
+            }
+            .slide {
+                padding: 30px 20px;
+            }
+            .slide-1 h1 {
+                font-size: 2em;
+            }
+            .slide-title {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="scrollToSlide(0)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(1)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(2)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(3)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(4)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(5)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(6)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(7)"></div>
+    </div>
+
+    <!-- Slide 1: Title -->
+    <section class="slide slide-1" id="slide-0">
+        <div class="brain-icon">🧠</div>
+        <h1>Чек-лист по быстрому созданию<br>любой презентации при помощи нейросети</h1>
+        <p class="subtitle">От идеи до готового слайда за 15 минут — даже если вы новичок</p>
+        <p style="margin-top: 30px; opacity: 0.7;">⬇️ Листайте вниз, чтобы изучить все шаги</p>
+    </section>
+
+    <!-- Slide 2: Why AI -->
+    <section class="slide slide-2" id="slide-1">
+        <h2 class="slide-title">Зачем использовать нейросети?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <h3>Скорость</h3>
+                <p>Создайте презентацию за 15-30 минут вместо нескольких часов ручной работы</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🎨</div>
+                <h3>Дизайн</h3>
+                <p>Нейросеть подберёт цвета, шрифты и композицию — даже без навыков дизайна</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📝</div>
+                <h3>Контент</h3>
+                <p>AI сгенерирует текст, структуру и даже речевые заметки к слайдам</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Step by Step -->
+    <section class="slide slide-3" id="slide-2">
+        <h2 class="slide-title">6 шагов к идеальной презентации</h2>
+        <div class="steps-container">
+            <div class="step-row">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Определите цель и аудиторию</h3>
+                    <p>Кому рассказываете? Что хотите, чтобы они запомнили? Сформулируйте 1-2 предложениями.</p>
+                </div>
+            </div>
+            <div class="step-row">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Составьте план (структуру)</h3>
+                    <p>Напишите тезисы для каждого слайда. 5-10 слайдов — оптимально для большинства задач.</p>
+                </div>
+            </div>
+            <div class="step-row">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Выберите нейросеть</h3>
+                    <p>Для текста — ChatGPT/Claude. Для слайдов — Gamma, Beautiful.ai, Kimi Slides. Для картинок — Kandinsky, Midjourney.</p>
+                </div>
+            </div>
+            <div class="step-row">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Напишите промпт (запрос)</h3>
+                    <p>Чем подробнее — тем лучше. Укажите тему, аудиторию, стиль, количество слайдов.</p>
+                </div>
+            </div>
+            <div class="step-row">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Сгенерируйте и отредактируйте</h3>
+                    <p>Проверьте факты, уберите лишнее, добавьте свои данные. AI — помощник, не замена вам.</p>
+                </div>
+            </div>
+            <div class="step-row">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3>Экспортируйте и презентуйте!</h3>
+                    <p>Сохраните в PDF или PPTX. Потренируйтесь произносить текст вслух перед выступлением.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Free AI Tools -->
+    <section class="slide slide-4" id="slide-3">
+        <h2 class="slide-title">Бесплатные нейросети для русскоязычной аудитории</h2>
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-icon">🤖</div>
+                <h3>ChatGPT (Free)</h3>
+                <span class="tag">Текст + код</span>
+                <p>Генерация текста, структуры, речевых заметок. Бесплатная версия GPT-4o доступна с ограничениями.</p>
+                <ul class="pros">
+                    <li>Понимает русский отлично</li>
+                    <li>Может писать промпты для других AI</li>
+                    <li>Бесплатно с лимитами</li>
+                </ul>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🎨</div>
+                <h3>Kandinsky 3.0</h3>
+                <span class="tag">Изображения</span>
+                <p>Российская нейросеть от Сбера. Генерирует картинки по текстовому описанию на русском языке.</p>
+                <ul class="pros">
+                    <li>Работает на русском из коробки</li>
+                    <li>Бесплатно (с лимитами)</li>
+                    <li>Хорошее качество иллюстраций</li>
+                </ul>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">📊</div>
+                <h3>Gamma.app</h3>
+                <span class="tag">Презентации</span>
+                <p>Создаёт красивые слайды из текста. Поддерживает русский язык, экспорт в PDF и PPTX.</p>
+                <ul class="pros">
+                    <li>Готовые шаблоны</li>
+                    <li>Автоматическая вёрстка</li>
+                    <li>Бесплатный план: 400 кредитов</li>
+                </ul>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🌐</div>
+                <h3>YandexGPT</h3>
+                <span class="tag">Текст</span>
+                <p>Российский аналог ChatGPT. Хорошо понимает контекст, работает с русским языком.</p>
+                <ul class="pros">
+                    <li>Не нужен VPN</li>
+                    <li>Интеграция с Яндекс.Браузером</li>
+                    <li>Бесплатный доступ</li>
+                </ul>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">📑</div>
+                <h3>Beautiful.ai</h3>
+                <span class="tag">Презентации</span>
+                <p>Интеллектуальные шаблоны, которые адаптируются под ваш контент. Авто-вёрстка слайдов.</p>
+                <ul class="pros">
+                    <li>Очень простой интерфейс</li>
+                    <li>Smart Slide технология</li>
+                    <li>14 дней бесплатно</li>
+                </ul>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🖼️</div>
+                <h3>Canva + Magic Write</h3>
+                <span class="tag">Дизайн + текст</span>
+                <p>Популярный редактор с встроенным AI для текста и генерации изображений.</p>
+                <ul class="pros">
+                    <li>Огромная библиотека шаблонов</li>
+                    <li>Русскоязычный интерфейс</li>
+                    <li>Бесплатный план достаточно щедрый</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: Prompt Engineering -->
+    <section class="slide slide-5" id="slide-4">
+        <h2 class="slide-title">Как правильно писать промпты?</h2>
+        <div class="prompt-box">
+            <h3>📋 Идеальный промпт для создания презентации</h3>
+            <div class="prompt-example">
+"Создай презентацию на тему [ТЕМА].<br>
+Аудитория: [КТО СЛУШАЕТ] (например, студенты, инвесторы, клиенты).<br>
+Цель: [ЧТО ДОЛЖНЫ ПОНЯТЬ].<br>
+Стиль: [МИНИМАЛИСТИЧНЫЙ / ЯРКИЙ / ДЕЛОВОЙ].<br>
+Количество слайдов: [5-10].<br>
+Формат: [HTML / PPTX описание / текст с рекомендациями по дизайну].<br>
+Дополнительно: [ЛЮБЫЕ ОСОБЫЕ ПОЖЕЛАНИЯ]."
+            </div>
+        </div>
+        <div class="prompt-tips">
+            <div class="tip-card">
+                <div class="tip-icon">🎯</div>
+                <h4>Будьте конкретны</h4>
+                <p>Указывайте цифры, форматы, стили. "5 слайдов" лучше, чем "несколько".</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">👥</div>
+                <h4>Опишите аудиторию</h4>
+                <p>AI адаптирует язык и сложность под указанную аудиторию.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🔄</div>
+                <h4>Итерируйтесь</h4>
+                <p>Не бойтесь просить переделать. "Сделай короче", "Добавь примеры".</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">📎</div>
+                <h4>Прикрепляйте материалы</h4>
+                <p>Если есть — добавьте ссылки, данные, предыдущие версии.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: Real Example -->
+    <section class="slide slide-6" id="slide-5">
+        <h2 class="slide-title">📱 Реальный пример: наше с тобой взаимодействие</h2>
+        <div class="chat-container">
+            <div class="chat-bubble user">
+                <div class="chat-label">👤 Вы (пользователь)</div>
+                <div>"Кими, привет! Создай, пожалуйста, презентацию 'Чек-лист по быстрому созданию любой презентации при помощи нейросети'. Формат HTML — отлично (ведь у меня закончились токены для Kimi Slides). Аудитория — новички, важно, чтобы было понятно и визуально привлекательно. Предложи варианты бесплатных нейросетей для русскоязычной аудитории и пример нашего с тобой взаимодействия."</div>
+            </div>
+            <div class="chat-bubble ai">
+                <div class="chat-label">🤖 Kimi (нейросеть)</div>
+                <div>"Привет! Отличная идея! Создаю для тебя HTML-презентацию с 8 слайдами: титульный, зачем использовать AI, 6 шагов, бесплатные инструменты, как писать промпты, пример нашего диалога, чек-лист и финальный слайд. Использую яркие градиенты, инфографику и адаптивный дизайн. Готово!"</div>
+            </div>
+            <div class="chat-bubble user">
+                <div class="chat-label">👤 Вы</div>
+                <div>"Супер! А можно добавить больше конкретных примеров нейросетей?"</div>
+            </div>
+            <div class="chat-bubble ai">
+                <div class="chat-label">🤖 Kimi</div>
+                <div>"Конечно! Добавил 6 инструментов с описанием плюсов: ChatGPT, Kandinsky, Gamma, YandexGPT, Beautiful.ai и Canva. Также добавил чек-лист, который можно использовать как шпаргалку перед каждой презентацией."</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 7: Checklist -->
+    <section class="slide slide-7" id="slide-6">
+        <h2 class="slide-title">✅ Чек-лист перед стартом</h2>
+        <div class="checklist">
+            <div class="check-item">
+                <div class="check-box">☐</div>
+                <span>Определил цель презентации (1-2 предложения)</span>
+            </div>
+            <div class="check-item">
+                <div class="check-box">☐</div>
+                <span>Понимаю, кто моя аудитория</span>
+            </div>
+            <div class="check-item">
+                <div class="check-box">☐</div>
+                <span>Составил структуру (5-10 слайдов)</span>
+            </div>
+            <div class="check-item">
+                <div class="check-box">☐</div>
+                <span>Выбрал подходящую нейросеть</span>
+            </div>
+            <div class="check-item">
+                <div class="check-box">☐</div>
+                <span>Написал подробный промпт</span>
+            </div>
+            <div class="check-item">
+                <div class="check-box">☐</div>
+                <span>Проверил и отредактировал результат</span>
+            </div>
+            <div class="check-item">
+                <div class="check-box">☐</div>
+                <span>Потренировался произносить текст вслух</span>
+            </div>
+            <div class="check-item">
+                <div class="check-box">☐</div>
+                <span>Экспортировал в нужный формат</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 8: Final -->
+    <section class="slide slide-8" id="slide-7">
+        <div class="brain-icon">🚀</div>
+        <h1>Готовы создать свою первую<br>презентацию с AI?</h1>
+        <p class="final-message">
+            Нейросети — это не замена вам, а мощный инструмент в ваших руках.<br>
+            Начните с простого промпта, экспериментируйте и не бойтесь ошибаться.<br>
+            Удачи в ваших презентациях! 🎉
+        </p>
+        <a href="#slide-0" class="cta-button">↺ Начать сначала</a>
+        <p style="margin-top: 40px; opacity: 0.6; font-size: 0.9em;">
+            Создано с помощью Kimi AI | Июль 2026
+        </p>
+    </section>
+
+    <script>
+        // Navigation dots
+        function scrollToSlide(index) {
+            document.getElementById('slide-' + index).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update active dot on scroll
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.nav-dot');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = Array.from(slides).indexOf(entry.target);
+                    dots.forEach((dot, i) => {
+                        dot.classList.toggle('active', i === index);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        slides.forEach(slide => observer.observe(slide));
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const current = document.querySelector('.nav-dot.active');
+            const currentIndex = Array.from(dots).indexOf(current);
+
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                if (currentIndex < slides.length - 1) {
+                    scrollToSlide(currentIndex + 1);
+                }
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (currentIndex > 0) {
+                    scrollToSlide(currentIndex - 1);
+                }
+            }
+        });
+
+        // Checklist click interaction
+        document.querySelectorAll('.check-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const box = this.querySelector('.check-box');
+                if (box.textContent === '☐') {
+                    box.textContent = '✓';
+                    box.style.background = '#667eea';
+                    box.style.color = '#fff';
+                    box.style.borderColor = '#667eea';
+                    this.style.opacity = '0.6';
+                } else {
+                    box.textContent = '☐';
+                    box.style.background = 'transparent';
+                    box.style.color = '#667eea';
+                    box.style.borderColor = '#667eea';
+                    this.style.opacity = '1';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
